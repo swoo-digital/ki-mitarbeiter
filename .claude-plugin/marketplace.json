@@ -12,7 +12,7 @@
     {
       "name": "wiebke-webseite",
       "source": "./plugins/wiebke-webseite",
-      "description": "Wiebke Webseite erweitert und aktualisiert deine Website: Entwurf im Canvas, Freigabe, Umsetzung über GitHub und Vercel.",
+      "description": "Wiebke Webseite erweitert und aktualisiert deine Website: Entwurf im Canvas, Freigabe, Vorschau, live – ohne eigene technische Zugänge.",
       "version": "1.1.0",
       "category": "productivity",
       "keywords": ["website", "webseite", "vercel", "github", "ki-mitarbeiter"]
