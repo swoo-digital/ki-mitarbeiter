@@ -1,0 +1,21 @@
+{
+  "name": "swoo-ki-mitarbeiter",
+  "owner": {
+    "name": "SWOO Digital",
+    "email": "info@swoo-digital.de"
+  },
+  "metadata": {
+    "description": "KI-Mitarbeiter von SWOO Digital für Kunden – je Mitarbeiter ein Plugin, freigeschaltet per Lizenzschlüssel.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "wiebke-webseite",
+      "source": "./plugins/wiebke-webseite",
+      "description": "Wiebke Webseite erweitert und aktualisiert deine Website: Entwurf im Canvas, Freigabe, Umsetzung über GitHub und Vercel.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": ["website", "webseite", "vercel", "github", "ki-mitarbeiter"]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "swoo-ki-mitarbeiter": {
+      "type": "http",
+      "url": "https://MCP-ADRESSE-NACH-DEM-DEPLOY-EINTRAGEN/mcp"
+    }
+  }
+}

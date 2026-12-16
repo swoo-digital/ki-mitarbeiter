@@ -1,0 +1,11 @@
+{
+  "name": "wiebke-webseite",
+  "version": "1.0.0",
+  "description": "Wiebke Webseite – die KI-Mitarbeiterin von SWOO Digital, die deine Website erweitert und aktuell hält.",
+  "author": {
+    "name": "SWOO Digital",
+    "url": "https://swoo-digital.de"
+  },
+  "homepage": "https://github.com/swoo-digital/ki-mitarbeiter",
+  "skills": ["./skills"]
+}
