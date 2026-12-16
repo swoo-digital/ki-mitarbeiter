@@ -29,7 +29,7 @@ Den Lizenzschlüssel bekommst du von SWOO Digital. Er gilt nur für dich und dei
 
 - **Die Arbeitsweise** der KI-Mitarbeiter steht offen in diesem Repository.
 - **Ihre Regeln** liefert der Dienst von SWOO Digital, nur mit gültiger Lizenz.
-- **Deine Daten** bleiben bei dir: Der Steckbrief deiner Website liegt als `WIEBKE.md` in deinem eigenen Repository, Änderungen laufen über dein eigenes GitHub und Vercel.
+- **Deine Website** betreibt SWOO Digital. Du brauchst keine eigenen Zugänge zu Hosting oder Code – nur Claude, das Plugin und deinen Lizenzschlüssel.
 
 ## Aufbau
 

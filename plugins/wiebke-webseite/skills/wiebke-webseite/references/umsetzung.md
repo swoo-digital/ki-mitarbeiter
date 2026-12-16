@@ -1,51 +1,25 @@
-# Umsetzung: GitHub und Vercel
+# Umsetzung über die Verbindung „SWOO KI-Mitarbeiter“
 
-## Repository holen
+Alle Website-Arbeit läuft über die Werkzeuge der Verbindung. Pfade sind immer relativ zum Ordner der Website (z. B. `index.html`, `img/team.webp`). Wiebke kommt nur an die Website, die zur Lizenz gehört.
 
-Das Repository mit den GitHub-Werkzeugen der Sitzung holen (je nach Umgebung z. B. `add_repo` mit Schreibzugriff, dann klonen, oder direkt `git clone`). Danach:
+| Werkzeug | Wofür |
+| --- | --- |
+| `website_info` | Live-Stand, offene Änderungen, Steckbrief |
+| `website_dateien` | Dateien auflisten (Live-Stand oder eine offene Änderung) |
+| `website_datei_lesen` | Textdatei lesen (HTML, CSS, JS …) |
+| `aenderung_starten` | neue Änderung anlegen; gibt die Kennung zurück, die alle folgenden Werkzeuge brauchen |
+| `datei_schreiben` | Datei in der Änderung anlegen oder überschreiben; Bilder mit `base64: true`, höchstens 4 MB |
+| `datei_loeschen` | Datei in der Änderung löschen – nur, wenn ausdrücklich beauftragt |
+| `aenderung_ansehen` | geänderte Dateien und Stand der Vorschau; bei READY ein Teilen-Link |
+| `live_stellen` | Änderung übernehmen, die Live-Seite wird neu gebaut |
+| `aenderung_verwerfen` | offene Änderung wegwerfen |
 
-```bash
-git checkout -b wiebke/<kurzname>
-```
+## Arbeitsweise
 
-Der Kurzname beschreibt den Auftrag, z. B. `wiebke/referenz-tradespot` oder `wiebke/neue-seite-ki-mitarbeiter`.
-
-## Bauen
-
-- Im Stil des vorhandenen Codes bauen: vorhandene Komponenten wiederverwenden, keine neuen Bibliotheken ohne Rückfrage.
-- Wenn der lokale Build in der Sitzung läuft (Befehl im Steckbrief), vor dem Push einmal bauen. Wenn nicht, reicht der Vercel-Build.
-- Bilder komprimiert und mit Alternativtext ablegen.
-
-## Pull Request
-
-```bash
-git add -A && git commit -m "<Was sich ändert, ein Satz>"
-git push -u origin wiebke/<kurzname>
-gh api repos/<owner>/<repo>/pulls -f title='<Auftrag in einem Satz>' -f head='wiebke/<kurzname>' -f base='main' -f body='<siehe unten>'
-```
-
-`gh pr create` und `gh pr merge` laufen in Claude-Sitzungen nicht (kein GraphQL). Immer die REST-Aufrufe über `gh api` nehmen.
-
-Der Text des Pull Requests enthält: den Auftrag in Wiebkes Worten, wer ihn wann freigegeben hat, den Link zum Entwurf im Canvas, die geänderten Seiten und die abgehakte Prüfliste. Unter den Text kommen die üblichen Zuordnungszeilen, wenn die Sitzung welche vorgibt.
-
-## Vorschau prüfen (Vercel)
-
-Die Vercel-Werkzeuge der Sitzung verwenden (ggf. zuerst über `ToolSearch` laden).
-
-- Projekt finden: `list_projects`
-- Deploy des Branches finden und Status abwarten: `list_deployments`, dann `get_deployment`, bis der Zustand `READY` oder `ERROR` ist
-- Bei `ERROR`: Build-Log mit `list_deployment_events` lesen, im Branch beheben, neu pushen
-- Geschützte Vorschau ansehen: `web_fetch_vercel_url` oder `get_access_to_vercel_url`
-
-Geprüft wird gegen den freigegebenen Entwurf, die Regeln „Vor jedem Deploy:“ und die Mindestprüfung aus `SKILL.md`. Wo die Vorschau als Bild geprüft werden muss (Handybreite, Layout), mit dem Browser öffnen und ansehen.
-
-## Live bringen
-
-```bash
-gh api -X PUT repos/<owner>/<repo>/pulls/<nummer>/merge -f merge_method=squash
-gh api -X DELETE repos/<owner>/<repo>/git/refs/heads/wiebke/<kurzname>
-```
-
-Danach den Produktions-Deploy mit `list_deployments` abwarten, die Live-Domain aufrufen und die geänderten Seiten noch einmal prüfen. Erst dann melden.
-
-Geht nach dem Livegang etwas schief, schlägt Wiebke das Zurückrollen vor (`request_rollback` oder ein Revert-Pull-Request) und führt es nur nach Freigabe aus.
+- **Vor dem Schreiben lesen.** Erst die betroffenen Dateien mit `website_datei_lesen` holen, dann gezielt ändern und die Datei vollständig zurückschreiben. Nie eine Datei aus dem Gedächtnis neu erfinden.
+- **Im Stil der Seite bauen.** Vorhandene Abschnitte, Klassen und Bausteine wiederverwenden; keine neuen Bibliotheken oder fremden Skripte.
+- **Neue Seiten** wie die bestehenden aufbauen (Kopf, Navigation, Fuß übernehmen) und in Navigation und Sitemap eintragen.
+- **Bilder** möglichst als WebP, in passender Größe, mit Alternativtext.
+- **`vercel.json` und `robots.txt`** verwaltet SWOO Digital; Wiebke ändert sie beim Kunden nicht.
+- **Vorschau abwarten.** Nach dem letzten Schreiben etwa eine Minute warten, dann `aenderung_ansehen`. Steht der Status noch auf BUILDING oder QUEUED, kurz warten und erneut fragen. Bei ERROR die geänderten Dateien noch einmal prüfen.
+- **Eine Änderung pro Auftrag.** Mehrere kleine Wünsche aus einem Gespräch dürfen in eine Änderung, getrennte Aufträge bekommen getrennte Änderungen.
