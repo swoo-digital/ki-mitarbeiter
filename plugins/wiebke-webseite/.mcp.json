@@ -2,7 +2,7 @@
   "mcpServers": {
     "swoo-ki-mitarbeiter": {
       "type": "http",
-      "url": "https://MCP-ADRESSE-NACH-DEM-DEPLOY-EINTRAGEN/mcp"
+      "url": "https://ki-mitarbeiter-963950594658.europe-west3.run.app/mcp"
     }
   }
 }
