@@ -4,7 +4,7 @@ KI-Mitarbeiter, die in deinem eigenen Claude arbeiten. Jeder Mitarbeiter ist ein
 
 | KI-Mitarbeiter | Was er tut |
 | --- | --- |
-| **Wiebke Webseite** (`wiebke-webseite`) | Erweitert und aktualisiert deine Website: Entwurf im Canvas, Freigabe, Vorschau, live – ohne eigene technische Zugänge. |
+| **Wiebke Webseite** (`wiebke-webseite`) | Ändert und erweitert deine Website: Vorschau-Link im Browser ansehen, freigeben, live – ohne eigene technische Zugänge. |
 
 ## Einrichten
 
