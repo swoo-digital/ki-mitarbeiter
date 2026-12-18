@@ -27,8 +27,8 @@ Den Lizenzschlüssel bekommst du von SWOO Digital. Er gilt nur für dich und dei
 
 ## Was wo liegt
 
-- **Die Arbeitsweise** der KI-Mitarbeiter steht offen in diesem Repository.
-- **Ihre Regeln** liefert der Dienst von SWOO Digital, nur mit gültiger Lizenz.
+- **Das Plugin** sagt nur, wer der KI-Mitarbeiter ist und dass er seine Regeln lädt.
+- **Die Arbeitsweise und alle Regeln** liefert der Dienst von SWOO Digital, nur mit gültiger Lizenz. So wirken Änderungen sofort, ohne Plugin-Update.
 - **Deine Website** betreibt SWOO Digital. Du brauchst keine eigenen Zugänge zu Hosting oder Code – nur Claude, das Plugin und deinen Lizenzschlüssel.
 
 ## Aufbau
@@ -37,5 +37,5 @@ Den Lizenzschlüssel bekommst du von SWOO Digital. Er gilt nur für dich und dei
 .claude-plugin/marketplace.json            Katalog der KI-Mitarbeiter
 plugins/<mitarbeiter>/.claude-plugin/      Manifest je Plugin
 plugins/<mitarbeiter>/.mcp.json            Verbindung zum Dienst von SWOO Digital
-plugins/<mitarbeiter>/skills/<name>/       Arbeitsweise (SKILL.md und references/)
+plugins/<mitarbeiter>/skills/<name>/       SKILL.md: wer er ist, Regeln laden
 ```
